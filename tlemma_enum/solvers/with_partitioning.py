@@ -1,7 +1,7 @@
 import itertools as it
 import time
 from collections import defaultdict
-from typing import Collection
+from collections.abc import Collection
 
 from pysmt.fnode import FNode
 from pysmt.shortcuts import And
@@ -46,7 +46,7 @@ def partition_atoms(atoms: Collection[FNode]) -> list[set[FNode]]:
         if root not in partitions:
             partitions[root] = []
         partitions[root].append(atom)
-    return list(map(lambda x: set(x), partitions.values()))
+    return [set(x) for x in partitions.values()]
 
 
 def get_conjoined_components(
@@ -177,7 +177,7 @@ class WithPartitioningWrapper(SMTEnumerator):
         partitions_loggers: list[dict[str, object]] = []
         for part_atoms in sorted(partitions, key=lambda x: len(x)):
             iter_start = time.perf_counter_ns()
-            print("Solving partition with {} atoms...".format(len(part_atoms)))
+            print(f"Solving partition with {len(part_atoms)} atoms...")
             self._base_solver.reset()
             if self.computation_logger is not None:
                 partition_logger: dict[str, object] = {}
@@ -206,7 +206,7 @@ class WithPartitioningWrapper(SMTEnumerator):
             self._models_count += self._base_solver.get_models_count()
             if store_models:
                 self._models.extend(self._base_solver.get_models())
-            print("Partition solved in {:.2f} seconds.".format((time.perf_counter_ns() - iter_start) / 1e9))
+            print(f"Partition solved in {(time.perf_counter_ns() - iter_start) / 1e9:.2f} seconds.")
         if self.computation_logger is not None:
             # Restore base solver's computation logger after changing it for each partition
             self._base_solver.computation_logger = self.computation_logger
