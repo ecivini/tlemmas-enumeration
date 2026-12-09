@@ -31,7 +31,6 @@ class SMTEnumerator(ABC):
     @abstractmethod
     def reset(self) -> None:
         """Resets the internal state of the solver"""
-        pass
 
     @abstractmethod
     def check_all_sat(self, phi: FNode, atoms: list[FNode] | None = None, store_models: bool = False) -> bool:
@@ -45,27 +44,22 @@ class SMTEnumerator(ABC):
         Returns:
             bool: whether phi is satisfiable or not
         """
-        pass
 
     @abstractmethod
     def get_theory_lemmas(self) -> list[FNode]:
         """return the list of theory lemmas"""
-        pass
 
     @abstractmethod
     def get_converter(self) -> MSatConverter:
         """return the converter for normalization of T-atoms"""
-        pass
 
     @abstractmethod
     def get_models(self) -> list[list[FNode]]:
         """return the list of models"""
-        pass
 
     @abstractmethod
     def get_models_count(self) -> int:
         """return the number of models"""
-        pass
 
     @staticmethod
     def check_supports(phi: FNode) -> None:

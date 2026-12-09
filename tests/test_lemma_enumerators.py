@@ -1,7 +1,7 @@
 import multiprocessing
 import pathlib
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 import pytest
 from pysmt.fnode import FNode
@@ -176,7 +176,7 @@ def assert_models_are_tsat(phi: FNode, models: list[list[FNode]]) -> None:
             check_solver.push()
             check_solver.add_assertions(model)
             sat = check_solver.solve()
-            assert sat, "T-UNSAT model found: {}".format(model)
+            assert sat, f"T-UNSAT model found: {model}"
             check_solver.pop()
 
 
@@ -184,7 +184,7 @@ def assert_lemmas_are_tvalid(lemmas: list[FNode]) -> None:
     with Solver() as check_solver:
         for lemma in lemmas:
             check_solver.push()
-            assert check_solver.is_valid(lemma), "Lemma {} is not valid".format(lemma.serialize())
+            assert check_solver.is_valid(lemma), f"Lemma {lemma.serialize()} is not valid"
             check_solver.pop()
 
 
@@ -211,8 +211,8 @@ def test_lemmas_correctness(
     # ---- Generate lemmas ----
     phi_atoms = list(phi.get_atoms())
     phi_sat = solver.check_all_sat(phi, atoms=phi_atoms, store_models=True)
-    assert solver.get_models_count() == expected_lemmas_models_count, "Model count should match expected: {}".format(
-        solver.get_models()
+    assert solver.get_models_count() == expected_lemmas_models_count, (
+        f"Model count should match expected: {solver.get_models()}"
     )
 
     assert_models_are_tsat(phi, solver.get_models())
@@ -235,7 +235,7 @@ def test_lemmas_correctness(
         assert_lemmas_are_tvalid(lemmas)
         assert_phi_equiv_phi_and_lemmas(phi, phi_and_lemmas)
 
-    bool_walker = BooleanAbstractionWalker(atoms=phi_and_lemmas_atoms)
+    bool_walker = BooleanAbstractionWalker(atoms=list(phi_and_lemmas_atoms))
     phi_and_lemmas_abstr = bool_walker.abstract(phi_and_lemmas)
     phi_abstr = bool_walker.abstract(phi)
     assert len(phi_abstr.get_atoms()) == len(phi_atoms), "Abstraction should preserve atoms of phi"

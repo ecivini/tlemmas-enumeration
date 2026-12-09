@@ -1,7 +1,7 @@
 """this module defines a Walker that takes a pysmt formula and normalizes its atoms"""
 
-from pysmt.environment import Environment
 import pysmt.operators as op
+from pysmt.environment import Environment
 from pysmt.fnode import FNode
 from pysmt.formula import FormulaManager
 from pysmt.solvers.msat import MSatConverter
@@ -15,7 +15,6 @@ class NormalizerWalker(DagWalker):
         DagWalker.__init__(self, env, invalidate_memoization)
         assert converter.env == self.env
         self._converter = converter
-        return
 
     @property
     def mgr(self) -> FormulaManager:

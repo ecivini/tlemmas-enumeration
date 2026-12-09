@@ -1,6 +1,7 @@
 """this module handles interactions with the mathsat solver"""
 
-from typing import Iterable, cast
+from collections.abc import Iterable
+from typing import cast
 
 import mathsat
 from pysmt.fnode import FNode

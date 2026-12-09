@@ -2,6 +2,7 @@ import itertools as it
 import time
 from collections import defaultdict
 from collections.abc import Collection
+from typing import cast
 
 from pysmt.fnode import FNode
 from pysmt.shortcuts import And
@@ -211,8 +212,8 @@ class WithPartitioningWrapper(SMTEnumerator):
             # Restore base solver's computation logger after changing it for each partition
             self._base_solver.computation_logger = self.computation_logger
             self._stats.log("Partitions", partitions_loggers)
-            self._stats.log("Total models", sum(plogger["Total models"] for plogger in partitions_loggers))
-            self._stats.log("Lemmas", sum(plogger["Lemmas"] for plogger in partitions_loggers))
+            self._stats.log("Total models", sum(cast(int, plogger["Total models"]) for plogger in partitions_loggers))
+            self._stats.log("Lemmas", sum(cast(int, plogger["Lemmas"]) for plogger in partitions_loggers))
         return overall_result
 
     def get_theory_lemmas(self) -> list[FNode]:

@@ -18,7 +18,6 @@ class RefinementWalker(DagWalker):
     ):
         DagWalker.__init__(self, env, invalidate_memoization)
         self.refinement = {v: k for k, v in abstraction.items()}
-        return
 
     @property
     def mgr(self) -> FormulaManager:

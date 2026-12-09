@@ -1,5 +1,5 @@
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 import pytest
 from pysmt.fnode import FNode
@@ -138,6 +138,6 @@ def test_partitioned_component_count(
     atoms = list(phi.get_atoms())
 
     assert partitioned_solver.check_all_sat(phi, atoms=atoms, store_models=True)
-    assert partitioned_solver.get_models_count() == sum(tc.expected_models_count), "Logger: {}, Models: {}".format(
-        computation_logger, partitioned_solver.get_models()
+    assert partitioned_solver.get_models_count() == sum(tc.expected_models_count), (
+        f"Logger: {computation_logger}, Models: {partitioned_solver.get_models()}"
     )

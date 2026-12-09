@@ -1,4 +1,5 @@
-from pysmt.shortcuts import Symbol, REAL
+from pysmt.shortcuts import REAL, Symbol
+
 from tlemma_enum.solvers.mathsat_divide_and_conquer import MathSATDivideAndConquerEnumerator
 from tlemma_enum.solvers.with_projection import WithProjectionWrapper
 

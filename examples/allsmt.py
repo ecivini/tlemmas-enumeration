@@ -1,4 +1,5 @@
-from pysmt.shortcuts import Symbol, REAL
+from pysmt.shortcuts import REAL, Symbol
+
 from tlemma_enum.solvers.mathsat_total import MathSATTotalEnumerator
 
 # Create variables

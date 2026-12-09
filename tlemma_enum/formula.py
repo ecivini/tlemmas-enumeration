@@ -1,6 +1,7 @@
 """this module simplifies interactions with the pysmt library for handling SMT formulas"""
 
-from typing import Collection
+from collections.abc import Collection
+
 from pysmt.fnode import FNode
 from pysmt.typing import BOOL
 

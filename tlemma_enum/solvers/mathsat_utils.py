@@ -130,15 +130,15 @@ class AtomManager:
     def encode_model_pysmt(self, model: list[FNode]) -> EncodedModel:
         """Partial models only contain known atoms; all values must be ints."""
         result = [self.encode_literal_pysmt(lit) for lit in model]
-        assert all(isinstance(v, int) for v in result), "Unexpected unknown atom in model: {}, known_atoms: {}".format(
-            model, self._idx_to_pysmt_atom
+        assert all(isinstance(v, int) for v in result), (
+            f"Unexpected unknown atom in model: {model}, known_atoms: {self._idx_to_pysmt_atom}"
         )
         return result  # type: ignore[return-value]
 
     def encode_model_msat(self, model: list[mathsat.msat_term]) -> EncodedModel:
         result = [self.encode_literal_msat(lit) for lit in model]
-        assert all(isinstance(v, int) for v in result), "Unexpected unknown atom in model: {}, known_atoms: {}".format(
-            model, self._idx_to_pysmt_atom
+        assert all(isinstance(v, int) for v in result), (
+            f"Unexpected unknown atom in model: {model}, known_atoms: {self._idx_to_pysmt_atom}"
         )
         return result  # type: ignore[return-value]
 
@@ -177,7 +177,7 @@ class AtomManager:
     def decode_literal_msat(self, val: int | str) -> mathsat.msat_term:
         if isinstance(val, int):
             atom = self._idx_to_msat_atom[abs(val) - 1]
-            return atom if val > 0 else self._converter.walk_not(None, [atom])
+            return atom if val > 0 else self._converter.walk_not(self.mgr.TRUE(), [atom])
         return self._converter.convert(deserialize_formula(val, self._parser))
 
     def decode_model_pysmt(self, indices: EncodedModel) -> list[FNode]:
@@ -192,7 +192,7 @@ class AtomManager:
 
     def decode_clause_msat(self, clause: EncodedClause) -> mathsat.msat_term:
         known, new = clause
-        return self._converter.walk_or(None, [self.decode_literal_msat(v) for v in (*known, *new)])
+        return self._converter.walk_or(self.mgr.TRUE(), [self.decode_literal_msat(v) for v in (*known, *new)])
 
 
 def get_converted_atoms(atoms, converter) -> list[mathsat.msat_term]:

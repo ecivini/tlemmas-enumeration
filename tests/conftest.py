@@ -1,5 +1,6 @@
+from collections.abc import Generator
 from itertools import product
-from typing import Generator, cast
+from typing import cast
 
 import pysmt.environment
 import pytest

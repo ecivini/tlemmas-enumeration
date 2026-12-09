@@ -12,12 +12,12 @@ from tlemma_enum.solvers.with_partitioning import WithPartitioningWrapper
 from tlemma_enum.solvers.with_projection import WithProjectionWrapper
 
 __all__ = [
-    "SMTEnumerator",
-    "MathSATTotalEnumerator",
-    "MathSATDivideAndConquerEnumerator",
-    "DivideStrategy",
     "DivideByPartialAllSMTStrategy",
     "DivideByProjectedEnumerationStrategy",
+    "DivideStrategy",
+    "MathSATDivideAndConquerEnumerator",
+    "MathSATTotalEnumerator",
+    "SMTEnumerator",
     "WithPartitioningWrapper",
     "WithProjectionWrapper",
 ]
