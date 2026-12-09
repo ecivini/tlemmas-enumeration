@@ -18,11 +18,11 @@ class UnionFind:
         self.parent = {}
 
     def find(self, item):
-        if item not in self.parent:
-            self.parent[item] = item
-        if self.parent[item] != item:
-            self.parent[item] = self.find(self.parent[item])
-        return self.parent[item]
+        self.parent.setdefault(item, item)
+        while item != self.parent[item]:
+            self.parent[item] = self.parent[self.parent[item]]
+            item = self.parent[item]
+        return item
 
     def union(self, item1, item2):
         root1 = self.find(item1)
