@@ -4,9 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tlemma-enum"
-version = "0.1.0"
+version = "1.0.0"
 authors = [
-  { name = "Massimo Michelutti", email = "massimo.michelutti@studenti.unitn.it" },
   { name = "Emanuele Civini", email = "emanuele.civini@studenti.unitn.it" },
   { name = "Gabriele Masina", email = "gabriele.masina@unitn.it" },
 ]
@@ -20,7 +19,7 @@ classifiers = [
 ]
 dependencies = [
   "allsat_cnf @ git+https://github.com/masinag/allsat-cnf@main",
-  "PySMT>=0.9.7.dev431",
+  "PySMT>=0.10.0",
   "pytest>=9.0.0",
   "tqdm>=4.67.3",
 ]

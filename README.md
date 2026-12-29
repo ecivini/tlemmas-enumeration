@@ -1,4 +1,11 @@
-# Implementation of the algorithms presented in the paper "Beyond Eager Encodings: A Theory-Agnostic Approach to Theory-Lemma Enumeration in SMT"
+# Theory-Agnostic Approaches to Theory-Lemma Enumeration in SMT
+
+Implementation of the paper:
+
+[1]
+[E. Civini, G. Masina, G. Spallitta, and R. Sebastiani, "Beyond Eager Encodings: A Theory-Agnostic Approach to Theory-Lemma Enumeration in SMT", IJCAR 2026](https://doi.org/10.1007/978-3-032-32589-1_18).
+
+This repo also contains additional unpublished algorithms.
 
 ## Installation
 
@@ -40,8 +47,8 @@ enumerator = WithPartitioningWrapper(
 ```
 
 Note that `WithPartitioningWrapper` already projects onto theory atoms
-internally, so wrapping it in `WithProjectionWrapper` is redundant.
-See `examples/` for more usage patterns.
+internally, so wrapping it in `WithProjectionWrapper` is redundant. See
+`examples/` for more usage patterns.
 
 ## Quick Start
 
@@ -65,4 +72,3 @@ lemmas = enumerator.get_theory_lemmas()
 print(f"Found {len(lemmas)} theory lemmas")
 print(f"Model count: {enumerator.get_models_count()}")
 ```
-
