@@ -5,6 +5,8 @@ Implementation of the paper:
 [1]
 [E. Civini, G. Masina, G. Spallitta, and R. Sebastiani, "Beyond Eager Encodings: A Theory-Agnostic Approach to Theory-Lemma Enumeration in SMT", IJCAR 2026](https://doi.org/10.1007/978-3-032-32589-1_18).
 
+The code used in the paper is available at the [ijcar-2026](https://github.com/ecivini/tlemmas-enumeration/tree/ijcar-2026) tag.
+
 This repo also contains additional unpublished algorithms.
 
 ## Installation
