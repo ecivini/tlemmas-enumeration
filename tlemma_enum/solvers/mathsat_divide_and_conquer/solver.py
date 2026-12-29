@@ -4,7 +4,7 @@ import mathsat
 import tqdm
 from pysmt.fnode import FNode
 from pysmt.shortcuts import Solver
-from pysmt.solvers.msat import MSatConverter, MathSAT5Solver
+from pysmt.solvers.msat import MathSAT5Solver, MSatConverter
 
 from tlemma_enum.solvers.mathsat_divide_and_conquer.conquer import initialize_worker, parallel_worker
 from tlemma_enum.solvers.mathsat_divide_and_conquer.divide import (
@@ -173,7 +173,7 @@ class MathSATDivideAndConquerEnumerator(SMTEnumerator):
                 mathsat.msat_all_sat(
                     msat_env,
                     converted_atoms,
-                    callback=lambda model: allsat_callback_store(model, msat_models_total),
+                    callback=lambda model, models=msat_models_total: allsat_callback_store(model, models),
                 )
                 self._models_count += len(msat_models_total)
                 with SuspendTypeChecking():
@@ -183,7 +183,7 @@ class MathSATDivideAndConquerEnumerator(SMTEnumerator):
                 mathsat.msat_all_sat(
                     msat_env,
                     converted_atoms,
-                    callback=lambda _: allsat_callback_count(models_count_l),
+                    callback=lambda _, count=models_count_l: allsat_callback_count(count),
                 )
                 self._models_count += models_count_l[0]
 

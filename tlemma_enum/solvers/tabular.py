@@ -133,9 +133,7 @@ class TabularSMTSolver(SMTEnumerator):
         # remove temporary output file
         # os.remove(output_file)
 
-        if len(self._models) == 0:
-            return False
-        return True
+        return bool(self._models)
 
     def get_theory_lemmas(self) -> list[FNode]:
         """Returns the theory lemmas found during the All-SAT computation"""

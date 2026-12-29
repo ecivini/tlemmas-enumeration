@@ -60,8 +60,6 @@ def parallel_worker(model: list[int]) -> tuple[list[EncodedModel], int, list[Enc
     Returns:
         tuple of found_models, found_models_count, found_tlemmas
     """
-    global _ATOM_MANAGER, _MSAT_PROJ_ATOMS, _SOLVER, _STORE_MODELS
-
     solver = _SOLVER
     assert solver is not None
     msat_env = solver.msat_env()

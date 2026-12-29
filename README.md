@@ -41,9 +41,7 @@ E.g.:
 from tlemma_enum.solvers import MathSATDivideAndConquerEnumerator
 from tlemma_enum.solvers import WithPartitioningWrapper
 
-enumerator = WithPartitioningWrapper(
-    MathSATDivideAndConquerEnumerator(parallel_procs=4)
-)
+enumerator = WithPartitioningWrapper(MathSATDivideAndConquerEnumerator(parallel_procs=4))
 ```
 
 Note that `WithPartitioningWrapper` already projects onto theory atoms

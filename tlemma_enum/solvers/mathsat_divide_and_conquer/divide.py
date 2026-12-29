@@ -133,9 +133,7 @@ class DivideByProjectedEnumerationStrategy(DivideStrategy):
         if self._min_cubes > 0:
             return self._min_cubes
         if n_workers <= 0:
-            raise ValueError(
-                "One between min_cubes ({}) and n_workers ({}) must be positive!".format(self._min_cubes, n_workers)
-            )
+            raise ValueError(f"One between min_cubes ({self._min_cubes}) and n_workers ({n_workers}) must be positive!")
         return n_workers * 20
 
     def __call__(
@@ -204,7 +202,7 @@ class DivideByProjectedEnumerationStrategy(DivideStrategy):
                     mathsat.msat_all_sat(
                         msat_env,
                         get_converted_atoms(atoms_to_project, converter),
-                        callback=lambda model: allsat_callback_store(model, cube_extensions),
+                        callback=lambda model, models=cube_extensions: allsat_callback_store(model, models),
                     )
                     tlemmas_raw.update(mathsat.msat_get_theory_lemmas(msat_env))
                     next_gen.extend([cube + cube_ext for cube_ext in cube_extensions])
