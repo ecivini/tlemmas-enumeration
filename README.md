@@ -1,4 +1,13 @@
-# Implementation of the algorithms presented in the paper "Beyond Eager Encodings: A Theory-Agnostic Approach to Theory-Lemma Enumeration in SMT"
+# Theory-Agnostic Approaches to Theory-Lemma Enumeration in SMT
+
+Implementation of the paper:
+
+[1]
+[E. Civini, G. Masina, G. Spallitta, and R. Sebastiani, "Beyond Eager Encodings: A Theory-Agnostic Approach to Theory-Lemma Enumeration in SMT", IJCAR 2026](https://doi.org/10.1007/978-3-032-32589-1_18).
+
+The code used in the paper is available at the [ijcar-2026](https://github.com/ecivini/tlemmas-enumeration/tree/ijcar-2026) tag.
+
+This repo also contains additional unpublished algorithms.
 
 ## Installation
 
@@ -17,11 +26,35 @@ $ pip install https://github.com/ecivini/tlemmas-enumeration.git
 $ pysmt-install --msat
 ```
 
+## Architecture
+
+Solvers use a decorator pattern based on the `SMTEnumerator` interface:
+
+- **Base solvers** implement core enumeration algorithms:
+  - `MathSATTotalEnumerator`: single-shot enumeration
+  - `MathSATDivideAndConquerEnumerator`: parallel divide-&-conquer enumeration
+- **Wrapper classes** add cross-cutting concerns:
+  - `WithProjectionWrapper`: restricts to theory atoms only
+  - `WithPartitioningWrapper`: partitions atoms in symbol-disjoint components
+
+E.g.:
+
+```python
+from tlemma_enum.solvers import MathSATDivideAndConquerEnumerator
+from tlemma_enum.solvers import WithPartitioningWrapper
+
+enumerator = WithPartitioningWrapper(MathSATDivideAndConquerEnumerator(parallel_procs=4))
+```
+
+Note that `WithPartitioningWrapper` already projects onto theory atoms
+internally, so wrapping it in `WithProjectionWrapper` is redundant. See
+`examples/` for more usage patterns.
+
 ## Quick Start
 
 ```python
 from pysmt.shortcuts import Symbol, REAL
-from enumerators.solvers.mathsat_total import MathSATTotalEnumerator
+from tlemma_enum.solvers.mathsat_total import MathSATTotalEnumerator
 
 # Create variables
 x = Symbol("x", REAL)

@@ -1,7 +1,7 @@
 from pysmt.shortcuts import get_env
 
 
-class SuspendTypeChecking(object):
+class SuspendTypeChecking:
     """Context to disable type-checking during formula creation."""
 
     def __init__(self, env=None):
@@ -12,7 +12,7 @@ class SuspendTypeChecking(object):
 
     def __enter__(self):
         """Entering a Context: Disable type-checking."""
-        self.mgr._do_type_check = lambda x: x
+        self.mgr._do_type_check = lambda formula: formula
         return self.env
 
     def __exit__(self, exc_type, exc_val, exc_tb):

@@ -1,0 +1,73 @@
+"""interface that all solvers must implement."""
+
+from abc import ABC, abstractmethod
+
+from pysmt.fnode import FNode
+from pysmt.solvers.msat import MSatConverter
+
+from tlemma_enum.util.stats_collector import StatsCollector
+from tlemma_enum.walkers.term_ite_checker import TermIteChecker
+
+
+class SMTEnumerator(ABC):
+    """interface that all solvers must implement.
+
+    This interface must be implemented by all the solvers that are used to compute all-SMT.
+    """
+
+    def __init__(self, computation_logger: dict[str, object] | None = None):
+        self._tlemmas = []
+        self.computation_logger = computation_logger
+
+    @property
+    def computation_logger(self) -> dict[str, object] | None:
+        return self._computation_logger
+
+    @computation_logger.setter
+    def computation_logger(self, value: dict[str, object] | None) -> None:
+        self._computation_logger = value
+        self._stats = StatsCollector(self._computation_logger)
+
+    @abstractmethod
+    def reset(self) -> None:
+        """Resets the internal state of the solver"""
+
+    @abstractmethod
+    def check_all_sat(self, phi: FNode, atoms: list[FNode] | None = None, store_models: bool = False) -> bool:
+        """Runs All-SMT on the formula phi and stores t-lemmas
+
+        Args:
+            phi (FNode): a pysmt formula
+            atoms (list[FNode] | None) [None]: list of atoms to consider for All-SMT
+            store_models (bool) [False]: if True, the models found during All-SMT are stored
+
+        Returns:
+            bool: whether phi is satisfiable or not
+        """
+
+    @abstractmethod
+    def get_theory_lemmas(self) -> list[FNode]:
+        """return the list of theory lemmas"""
+
+    @abstractmethod
+    def get_converter(self) -> MSatConverter:
+        """return the converter for normalization of T-atoms"""
+
+    @abstractmethod
+    def get_models(self) -> list[list[FNode]]:
+        """return the list of models"""
+
+    @abstractmethod
+    def get_models_count(self) -> int:
+        """return the number of models"""
+
+    @staticmethod
+    def check_supports(phi: FNode) -> None:
+        """check if the solver supports the formula phi
+
+        Args:
+            phi (FNode): a pysmt formula
+        Returns:
+            bool: True if the solver supports phi, False otherwise
+        """
+        assert TermIteChecker().walk(phi), "Term-ITE are not supported yet"
