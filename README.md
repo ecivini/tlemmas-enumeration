@@ -1,74 +1,68 @@
 # Theory-Agnostic Approaches to Theory-Lemma Enumeration in SMT
 
-Implementation of the paper:
-
-[1]
-[E. Civini, G. Masina, G. Spallitta, and R. Sebastiani, "Beyond Eager Encodings: A Theory-Agnostic Approach to Theory-Lemma Enumeration in SMT", IJCAR 2026](https://doi.org/10.1007/978-3-032-32589-1_18).
-
-The code used in the paper is available at the [ijcar-2026](https://github.com/ecivini/tlemmas-enumeration/tree/ijcar-2026) tag.
-
-This repo also contains additional unpublished algorithms.
+`tlemma-enum` exposes theory-agnostic algorithms to enumerate a complete set of
+theory-lemmas that rule out all the theory-inconsistent truth assignments that
+propositionally satisfy a given SMT formula.
 
 ## Installation
 
-### Prerequisites
+Use Python 3.11 or later, [uv](https://docs.astral.sh/uv/) and Git. The
+commands below use Python 3.12 on Linux. Building the MathSAT bindings
+requires a C/C++ toolchain, Python headers and the GMP development libraries.
 
-- Python 3.11 or higher
-- GCC and build tools (for compiling MathSAT bindings)
+### Install directly from the ZIP
 
-### Installation procedure
+Run these commands in the directory containing the downloaded archive.
 
 ```bash
-# Install the package
-$ pip install https://github.com/ecivini/tlemmas-enumeration.git
-
-# Install MathSAT
-$ pysmt-install --msat
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install ./tlemma-enum-1.0.0.zip
 ```
 
-## Architecture
+### Install MathSAT
 
-Solvers use a decorator pattern based on the `SMTEnumerator` interface:
+The enumeration relies on the MathSAT SMT solver, which is distributed separately.
 
-- **Base solvers** implement core enumeration algorithms:
-  - `MathSATTotalEnumerator`: single-shot enumeration
-  - `MathSATDivideAndConquerEnumerator`: parallel divide-&-conquer enumeration
-- **Wrapper classes** add cross-cutting concerns:
-  - `WithProjectionWrapper`: restricts to theory atoms only
-  - `WithPartitioningWrapper`: partitions atoms in symbol-disjoint components
-
-E.g.:
-
-```python
-from tlemma_enum.solvers import MathSATDivideAndConquerEnumerator
-from tlemma_enum.solvers import WithPartitioningWrapper
-
-enumerator = WithPartitioningWrapper(MathSATDivideAndConquerEnumerator(parallel_procs=4))
+```bash
+pysmt-install --msat
+pysmt-install --check
 ```
 
-Note that `WithPartitioningWrapper` already projects onto theory atoms
-internally, so wrapping it in `WithProjectionWrapper` is redundant. See
-`examples/` for more usage patterns.
-
-## Quick Start
+## Count assignments and inspect lemmas
 
 ```python
-from pysmt.shortcuts import Symbol, REAL
-from tlemma_enum.solvers.mathsat_total import MathSATTotalEnumerator
+from pysmt.shortcuts import REAL, Symbol
+from tlemma_enum.solvers import MathSATTotalEnumerator
 
-# Create variables
 x = Symbol("x", REAL)
-y = Symbol("y", REAL)
-
-# Define a formula
-phi = (x + y >= 1) | (x + y <= 0)
-
-# Enumerate using Divide & Conquer enumeration
+phi = (x <= 0) | (x >= 1)
 enumerator = MathSATTotalEnumerator()
-result = enumerator.check_all_sat(phi)
-
-# Get the theory lemmas
+enumerator.check_all_sat(phi)
 lemmas = enumerator.get_theory_lemmas()
-print(f"Found {len(lemmas)} theory lemmas")
-print(f"Model count: {enumerator.get_models_count()}")
+print("Theory lemmas:", len(lemmas))
+for lemma in lemmas:
+    print(lemma)
+```
+
+The returned lemma rules out the assignment making both atoms true.
+
+## Enumerators and wrappers
+
+- `MathSATTotalEnumerator` enumerates theory lemmas as a byproduct of a
+  total All-SMT enumeration call.
+- `MathSATDivideAndConquerEnumerator` first enumerates partial assignments using
+  partial All-SMT or projected enumeration. It extends them to total
+  assignments sequentially or in parallel using `parallel_procs`. All the
+  lemmas learned during this process are collected and returned.
+- `WithProjectionWrapper` restricts enumeration to theory atoms.
+- `WithPartitioningWrapper` already projects onto theory atoms. It groups
+  atoms connected by shared variables and enumerates each group separately.
+
+See `examples/` for usage.
+
+## Tests
+
+```bash
+python -m pytest -q
 ```

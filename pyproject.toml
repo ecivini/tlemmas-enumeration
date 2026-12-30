@@ -18,7 +18,7 @@ classifiers = [
   "Operating System :: OS Independent",
 ]
 dependencies = [
-  "allsat_cnf @ git+https://github.com/masinag/allsat-cnf@main",
+  "allsat_cnf @ git+https://github.com/masinag/allsat-cnf@c887bd306448a370cf88e4a1854e60c9067543bc",
   "PySMT>=0.10.0",
   "pytest>=9.0.0",
   "tqdm>=4.67.3",

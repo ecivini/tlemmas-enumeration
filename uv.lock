@@ -5,7 +5,7 @@ requires-python = ">=3.11"
 [[package]]
 name = "allsat-cnf"
 version = "1.0"
-source = { git = "https://github.com/masinag/allsat-cnf?rev=main#c887bd306448a370cf88e4a1854e60c9067543bc" }
+source = { git = "https://github.com/masinag/allsat-cnf?rev=c887bd306448a370cf88e4a1854e60c9067543bc#c887bd306448a370cf88e4a1854e60c9067543bc" }
 dependencies = [
     { name = "pysmt" },
 ]
@@ -135,7 +135,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "allsat-cnf", git = "https://github.com/masinag/allsat-cnf?rev=main" },
+    { name = "allsat-cnf", git = "https://github.com/masinag/allsat-cnf?rev=c887bd306448a370cf88e4a1854e60c9067543bc" },
     { name = "pysmt", specifier = ">=0.10.0" },
     { name = "pytest", specifier = ">=9.0.0" },
     { name = "tqdm", specifier = ">=4.67.3" },
